@@ -1,20 +1,44 @@
-# Ignore all data files (PDF, text, attachments, embeddings, etc.)
-data/pdf/
-data/text/
-!data/pdf/metadata_*.json
-!data/text/metadata_*.json
 
-# Ignore node_modules and Python virtual environments
-script/crawl/node_modules/
-script/process/__pycache__/
-script/process/.venv/
+# Ignore all raw and processed data except metadata
+/data/
+!/data/raw/
+!/data/raw/metadata_*.json
+!/data/processed/
+!/data/processed/chunks.json
+!/data/vectordb/
+!/data/vectordb/chroma/
+
+# Ignore all PDFs and text files in raw
+/data/raw/pdfs/
+/data/raw/texts/
+
+# Ignore Python cache, venv, and logs
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.log
+
+# Ignore node_modules (if any JS code)
+node_modules/
+
+# Ignore environment and secrets
+.env
+*.env
 
 # Ignore system files
 .DS_Store
 Thumbs.db
 
-# Ignore log files
-*.log
+# Ignore Streamlit/Gradio cache
+.streamlit/
+.gradio/
 
-# Ignore environment files
-.env
+# Allow configs, scripts, src, app, tests, README, requirements
+!/configs/
+!/scripts/
+!/src/
+!/app/
+!/tests/
+!README.md
+!requirements.txt
