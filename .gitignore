@@ -1,0 +1,20 @@
+# Ignore all data files (PDF, text, attachments, embeddings, etc.)
+data/pdf/
+data/text/
+!data/pdf/metadata_*.json
+!data/text/metadata_*.json
+
+# Ignore node_modules and Python virtual environments
+script/crawl/node_modules/
+script/process/__pycache__/
+script/process/.venv/
+
+# Ignore system files
+.DS_Store
+Thumbs.db
+
+# Ignore log files
+*.log
+
+# Ignore environment files
+.env

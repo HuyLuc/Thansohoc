@@ -1,0 +1,14 @@
+{
+  "name": "crawl-pdf-thansohoc",
+  "version": "1.0.0",
+  "description": "Crawl sách thần số học từ nhasachmienphi.com bằng Playwright",
+  "main": "crawl_nhasachmienphi.js",
+  "type": "module",
+  "scripts": {
+    "start": "node crawl_nhasachmienphi.js"
+  },
+  "dependencies": {
+    "playwright": "^1.44.0",
+    "fs-extra": "^11.2.0"
+  }
+}
