@@ -1,0 +1,22 @@
+auto_fallback: true
+default_provider: gemini
+fallback_order:
+- gemini
+- groq
+- deepseek
+- openai
+max_tokens: 2000
+provider_settings:
+  deepseek:
+    model: deepseek-chat
+    temperature: 0.7
+  gemini:
+    model: gemini-pro
+    temperature: 0.7
+  groq:
+    model: mixtral-8x7b-32768
+    temperature: 0.7
+  openai:
+    model: gpt-3.5-turbo
+    temperature: 0.7
+temperature: 0.7

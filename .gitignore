@@ -1,44 +1,41 @@
-
-# Ignore all raw and processed data except metadata
-/data/
-!/data/raw/
-!/data/raw/metadata_*.json
-!/data/processed/
-!/data/processed/chunks.json
-!/data/vectordb/
-!/data/vectordb/chroma/
-
-# Ignore all PDFs and text files in raw
-/data/raw/pdfs/
-/data/raw/texts/
-
-# Ignore Python cache, venv, and logs
+# Python
 __pycache__/
-*.pyc
-.venv/
+*.py[cod]
+*$py.class
+*.so
+.Python
 venv/
+env/
+ENV/
+
+# Configs chứa API keys
+configs/api_keys.yaml
+configs/api_usage.json
+.env
+
+# Data
+data/raw/
+data/processed/
+data/vectordb/
+
+# Logs
+logs/
 *.log
 
-# Ignore node_modules (if any JS code)
-node_modules/
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
 
-# Ignore environment and secrets
-.env
-*.env
-
-# Ignore system files
+# OS
 .DS_Store
 Thumbs.db
 
-# Ignore Streamlit/Gradio cache
-.streamlit/
-.gradio/
+# Jupyter
+.ipynb_checkpoints/
 
-# Allow configs, scripts, src, app, tests, README, requirements
-!/configs/
-!/scripts/
-!/src/
-!/app/
-!/tests/
-!README.md
-!requirements.txt
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
