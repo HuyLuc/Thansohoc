@@ -1,7 +1,7 @@
 # Vector store: manage vector database
 # src/rag/vector_store.py
-from langchain.embeddings import HuggingFaceEmbeddings
-from langchain.vectorstores import Chroma
+from langchain_community.embeddings import HuggingFaceEmbeddings
+from langchain_community.vectorstores import Chroma
 import chromadb
 
 class VectorStoreManager:

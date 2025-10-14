@@ -37,19 +37,19 @@ class NumerologyChatbot:
         self.user_info = {}
         self.conversation_history = []
     
-    def set_user_info(self, name: str, birthdate: str):
+    def set_user_info(self, name: str, birthdate: str, nickname: str = "", gender: str = ""):
         """Lưu thông tin user và tính các chỉ số"""
         try:
             numbers = self.calculator.get_all_numbers(name, birthdate)
             self.user_info = {
                 'name': name,
+                'nickname': nickname,
+                'gender': gender,
                 'birthdate': birthdate,
                 **numbers
             }
-            
             # Reset conversation khi có user mới
             self.conversation_history = []
-            
             return self.user_info
         except Exception as e:
             raise ValueError(f"Lỗi khi xử lý thông tin: {str(e)}")
@@ -100,27 +100,27 @@ class NumerologyChatbot:
     def _direct_llm_query(self, question: str) -> str:
         """Query trực tiếp LLM không qua RAG"""
         from langchain.schema import HumanMessage, SystemMessage
-        
+
         # Tạo system message
         system_content = f"""
-        Bạn là chuyên gia Thần số học với kiến thức sâu rộng.
-        
-        Thông tin người dùng:
-        - Tên: {self.user_info['name']}
-        - Ngày sinh: {self.user_info['birthdate']}
-        - Số đường đời: {self.user_info['life_path']}
-        - Số biểu đạt: {self.user_info['expression']}
-        - Số linh hồn: {self.user_info['soul_urge']}
-        - Số ngày sinh: {self.user_info['birthday']}
-        
-        Hãy phân tích chi tiết dựa trên các chỉ số thần số học này.
+Bạn là chuyên gia Thần số học với kiến thức sâu rộng.
+
+Thông tin người dùng:
+- Tên: {self.user_info['name']}
+- Ngày sinh: {self.user_info['birthdate']}
+- Số đường đời: {self.user_info['life_path']}
+- Số biểu đạt: {self.user_info['expression']}
+- Số linh hồn: {self.user_info['soul_urge']}
+- Số ngày sinh: {self.user_info['birthday']}
+
+Hãy phân tích chi tiết dựa trên các chỉ số thần số học này.
         """
-        
+
         messages = [
             SystemMessage(content=system_content),
             HumanMessage(content=question)
         ]
-        
+
         response = self.model_manager.invoke(messages)
         return response.content
     

@@ -6,6 +6,7 @@ Usage: python manage.py [command] [options]
 import argparse
 import sys
 from pathlib import Path
+from langchain.schema import HumanMessage
 
 
 # Add project root (chứa src/) vào sys.path để import src thành công
@@ -126,7 +127,6 @@ class NumerologyCLI:
         print(f"\n🔌 Đang test kết nối với {provider}...\n")
         
         try:
-            from langchain.schema import HumanMessage
             
             # Tạo model tạm
             test_model = self.model_manager._create_model(provider)

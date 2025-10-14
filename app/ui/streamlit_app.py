@@ -47,7 +47,6 @@ def render_api_key_manager():
             
             # Hiển thị keys hiện có
             keys = st.session_state.api_key_manager.get_all_keys(provider)
-            
             if keys:
                 st.write("**Keys hiện có:**")
                 for idx, masked_key in enumerate(keys):
@@ -248,20 +247,20 @@ def render_user_info_sidebar():
     
     with st.sidebar.form("user_info_form"):
         name = st.text_input("Họ và tên đầy đủ", placeholder="Nguyễn Văn A")
+        nickname = st.text_input("Tên thường dùng/Biệt danh", placeholder="Bi, Bin, ...")
+        gender = st.selectbox("Giới tính", ["Nam", "Nữ", "Khác"])
         birthdate = st.text_input("Ngày sinh (dd/mm/yyyy)", placeholder="01/01/1990")
-        
+
         submitted = st.form_submit_button("🔮 Phân tích")
-        
+
         if submitted:
             if name and birthdate:
                 try:
-                    user_info = st.session_state.chatbot.set_user_info(name, birthdate)
+                    user_info = st.session_state.chatbot.set_user_info(name, birthdate, nickname, gender)
                     st.session_state.user_info = user_info
                     st.success("✅ Đã lưu thông tin!")
-                    
                     # Hiển thị các chỉ số
                     st.json(user_info)
-                    
                 except Exception as e:
                     st.error(f"❌ Lỗi: {str(e)}")
             else:

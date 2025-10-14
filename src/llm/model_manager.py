@@ -4,10 +4,9 @@ File: src/llm/model_manager.py
 """
 import os
 from typing import Optional, Dict, Any
-from langchain.chat_models import ChatOpenAI
+from langchain_community.chat_models import ChatOpenAI
 from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain_groq import ChatGroq
-from langchain.schema import BaseMessage, HumanMessage, AIMessage
 import yaml
 
 

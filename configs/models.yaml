@@ -11,7 +11,7 @@ provider_settings:
     model: deepseek-chat
     temperature: 0.7
   gemini:
-    model: gemini-pro
+    model: gemini-2.5-flash
     temperature: 0.7
   groq:
     model: mixtral-8x7b-32768
