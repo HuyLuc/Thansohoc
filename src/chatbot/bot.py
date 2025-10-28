@@ -17,12 +17,25 @@ class NumerologyChatbot:
         self.calculator = NumerologyCalculator()
         self.model_manager = model_manager
         
-        # Initialize vector store
+        # Initialize vector store với embeddings
         self.vector_store_manager = VectorStoreManager()
+        
+        # Tạo embeddings để load vectorstore
+        from src.data_processing.embeddings import get_default_embeddings
+        
         try:
-            self.vectorstore = self.vector_store_manager.load_vectorstore()
+            # Khởi tạo embeddings
+            embeddings_manager = get_default_embeddings()
+            embeddings = embeddings_manager.embeddings
+            
+            # Load vectorstore với embeddings
+            self.vectorstore = self.vector_store_manager.load_vectorstore(embeddings)
         except Exception as e:
-            print(f"⚠️ Chưa có vector store: {e}")
+            # Ignore encoding errors in print
+            try:
+                print(f"Chua co vector store: {e}")
+            except:
+                pass
             self.vectorstore = None
         
         # Initialize RAG

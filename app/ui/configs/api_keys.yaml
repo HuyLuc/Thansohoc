@@ -1,0 +1,20 @@
+anthropic:
+  current_index: 0
+  enabled: false
+  keys: []
+deepseek:
+  current_index: 0
+  enabled: true
+  keys: []
+gemini:
+  current_index: 0
+  enabled: true
+  keys: []
+groq:
+  current_index: 0
+  enabled: true
+  keys: []
+openai:
+  current_index: 0
+  enabled: true
+  keys: []
