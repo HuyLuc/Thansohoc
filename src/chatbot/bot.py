@@ -25,7 +25,12 @@ class NumerologyChatbot:
         
         try:
             # Khởi tạo embeddings
-            embeddings_manager = get_default_embeddings()
+            # Lấy Google API key từ key manager (dùng cho Google embeddings)
+            try:
+                google_key = self.model_manager.api_key_manager.get_key('gemini')
+            except Exception:
+                google_key = None
+            embeddings_manager = get_default_embeddings(api_key=google_key)
             embeddings = embeddings_manager.embeddings
             
             # Load vectorstore với embeddings
@@ -112,7 +117,7 @@ class NumerologyChatbot:
     
     def _direct_llm_query(self, question: str) -> str:
         """Query trực tiếp LLM không qua RAG"""
-        from langchain.schema import HumanMessage, SystemMessage
+        from langchain.schema import HumanMessage
 
         # Tạo system message
         system_content = f"""
@@ -129,10 +134,9 @@ Thông tin người dùng:
 Hãy phân tích chi tiết dựa trên các chỉ số thần số học này.
         """
 
-        messages = [
-            SystemMessage(content=system_content),
-            HumanMessage(content=question)
-        ]
+        # Một số providers không hỗ trợ SystemMessage; gộp hướng dẫn vào HumanMessage đầu tiên
+        combined_human = f"""{system_content}\n\nCÂU HỎI: {question}"""
+        messages = [HumanMessage(content=combined_human)]
 
         response = self.model_manager.invoke(messages)
         return response.content

@@ -1,32 +1,25 @@
 # Embeddings: create and manage text embeddings
 """
-Embeddings Handler - Tạo embeddings cho documents
+Embeddings Handler - Tạo embeddings cho documents (Google only)
 File: src/data_processing/embeddings.py
 """
 from typing import List, Optional
-from langchain.embeddings import HuggingFaceEmbeddings
+import os
 from langchain_google_genai import GoogleGenerativeAIEmbeddings
 
 
 class EmbeddingManager:
-    """Quản lý embeddings models"""
-    
+    """Quản lý embeddings models (Google Generative AI)."""
     SUPPORTED_MODELS = {
-        'huggingface': {
-            'multilingual': 'sentence-transformers/paraphrase-multilingual-mpnet-base-v2',
-            'vietnamese': 'keepitreal/vietnamese-sbert',
-            'english': 'sentence-transformers/all-mpnet-base-v2',
-            'small': 'sentence-transformers/all-MiniLM-L6-v2'
-        },
         'google': {
             'embedding-001': 'models/embedding-001',
-            'text-embedding-004': 'models/text-embedding-004'
+            'text-embedding-004': 'models/text-embedding-004',
         }
     }
     
     def __init__(
         self,
-        provider: str = 'huggingface',
+        provider: str = 'google',
         model_name: Optional[str] = None,
         api_key: Optional[str] = None
     ):
@@ -44,26 +37,13 @@ class EmbeddingManager:
     def _initialize_embeddings(self):
         """Khởi tạo embeddings model"""
         
-        if self.provider == 'huggingface':
-            # Dùng model multilingual mặc định
-            if not self.model_name:
-                self.model_name = self.SUPPORTED_MODELS['huggingface']['multilingual']
-            
-            print(f"🔧 Đang load embeddings model: {self.model_name}")
-            print(f"   (Lần đầu sẽ download model, có thể mất vài phút...)")
-            
-            embeddings = HuggingFaceEmbeddings(
-                model_name=self.model_name,
-                model_kwargs={'device': 'cpu'},  # Dùng 'cuda' nếu có GPU
-                encode_kwargs={'normalize_embeddings': True}
-            )
-            
-            print(f"✅ Đã load embeddings model!")
-            return embeddings
-        
-        elif self.provider == 'google':
+        if self.provider == 'google':
             if not self.api_key:
-                raise ValueError("Cần API key cho Google embeddings!")
+                env_key = os.environ.get('GOOGLE_API_KEY') or os.environ.get('GOOGLE_GEMINI_API_KEY')
+                if env_key:
+                    self.api_key = env_key
+                else:
+                    raise ValueError("Cần API key cho Google embeddings!")
             
             if not self.model_name:
                 self.model_name = self.SUPPORTED_MODELS['google']['embedding-001']
@@ -124,25 +104,10 @@ class EmbeddingManager:
 
 
 def get_default_embeddings(api_key: Optional[str] = None):
-    """
-    Lấy embeddings model mặc định
-    
-    Ưu tiên:
-    1. HuggingFace multilingual (FREE, offline sau khi download)
-    2. Google embeddings (nếu có API key)
-    """
-    # Thử HuggingFace trước (FREE)
+    """Mặc định dùng Google text-embedding-004 (nếu không, dùng embedding-001)."""
+    chosen = 'models/text-embedding-004'
     try:
-        return EmbeddingManager(provider='huggingface')
+        return EmbeddingManager(provider='google', model_name=chosen, api_key=api_key)
     except Exception as e:
-        print(f"⚠️ Không thể load HuggingFace embeddings: {e}")
-        
-        # Fallback sang Google nếu có API key
-        if api_key:
-            try:
-                return EmbeddingManager(provider='google', api_key=api_key)
-            except Exception as e:
-                print(f"❌ Không thể load Google embeddings: {e}")
-                raise
-        else:
-            raise ValueError("Không thể khởi tạo embeddings model!")
+        print(f"⚠️ text-embedding-004 lỗi: {e}. Thử embedding-001...")
+        return EmbeddingManager(provider='google', model_name='models/embedding-001', api_key=api_key)

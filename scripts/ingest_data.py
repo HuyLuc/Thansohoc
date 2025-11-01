@@ -28,18 +28,7 @@ def main():
         action='store_true',
         help='Xóa DB cũ và tạo mới'
     )
-    parser.add_argument(
-        '--chunk-size',
-        type=int,
-        default=1000,
-        help='Kích thước mỗi chunk (default: 1000)'
-    )
-    parser.add_argument(
-        '--chunk-overlap',
-        type=int,
-        default=200,
-        help='Overlap giữa các chunks (default: 200)'
-    )
+    parser.add_argument('--no-semantic', action='store_true', help='Tắt SemanticChunker (fallback char-based)')
     parser.add_argument(
         '--data-dir',
         type=str,
@@ -83,10 +72,7 @@ def main():
         # Step 2: Split documents
         print("✂️ BƯỚC 2: CHUNKING DOCUMENTS")
         print("-"*70)
-        splitter = DocumentSplitter(
-            chunk_size=args.chunk_size,
-            chunk_overlap=args.chunk_overlap
-        )
+        splitter = DocumentSplitter(use_semantic=not args.no_semantic)
         chunks = splitter.split_documents(documents)
         
         if not chunks:

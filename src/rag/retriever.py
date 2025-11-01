@@ -3,7 +3,7 @@ RAG Retriever - Hệ thống truy vấn RAG
 File: src/rag/retriever.py
 """
 from typing import List, Dict, Optional
-from langchain.schema import Document, HumanMessage, SystemMessage
+from langchain.schema import Document, HumanMessage, AIMessage
 from langchain.prompts import PromptTemplate
 
 
@@ -99,7 +99,7 @@ TRẢ LỜI:"""
         if conversation_history:
             for turn in conversation_history[-3:]:  # Chỉ lấy 3 turn gần nhất
                 messages.append(HumanMessage(content=turn['question']))
-                messages.append(SystemMessage(content=turn['answer']))
+                messages.append(AIMessage(content=turn['answer']))
         
         messages.append(HumanMessage(content=prompt_text))
         

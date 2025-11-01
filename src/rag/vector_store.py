@@ -5,7 +5,7 @@ File: src/rag/vector_store.py
 import os
 from typing import List, Optional
 from pathlib import Path
-from langchain.vectorstores import Chroma
+from langchain_community.vectorstores import Chroma
 from langchain.schema import Document
 
 
@@ -46,6 +46,12 @@ class VectorStoreManager:
         Returns:
             Chroma vectorstore instance
         """
+        # Lọc bỏ documents rỗng/trắng để tránh lỗi embedding "content must not be empty"
+        documents = [
+            doc for doc in (documents or [])
+            if getattr(doc, 'page_content', None) and str(doc.page_content).strip()
+        ]
+
         if not documents:
             print("⚠️ Không có document nào để tạo vector store")
             return None

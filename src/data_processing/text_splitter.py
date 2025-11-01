@@ -4,18 +4,22 @@ Text Splitter - Chia documents thành chunks
 File: src/data_processing/text_splitter.py
 """
 from typing import List
-from langchain.text_splitter import RecursiveCharacterTextSplitter
 from langchain.schema import Document
+from langchain_experimental.text_splitter import SemanticChunker
+from langchain_google_genai import GoogleGenerativeAIEmbeddings
 
 
 class DocumentSplitter:
-    """Chia documents thành chunks nhỏ hơn"""
+    """Chia documents thành chunks nhỏ hơn (SemanticChunker)."""
     
     def __init__(
         self,
         chunk_size: int = 1000,
         chunk_overlap: int = 200,
-        separators: List[str] = None
+        separators: List[str] = None,
+        use_semantic: bool = True,
+        google_model: str = 'models/text-embedding-004',
+        google_api_key: str | None = None
     ):
         """
         Args:
@@ -23,29 +27,25 @@ class DocumentSplitter:
             chunk_overlap: Số ký tự overlap giữa các chunks
             separators: Danh sách separators ưu tiên
         """
-        if separators is None:
-            # Separators phù hợp với tiếng Việt
-            separators = [
-                "\n\n\n",  # Nhiều dòng trống
-                "\n\n",    # Đoạn văn
-                "\n",      # Dòng mới
-                ". ",      # Câu
-                "! ",      # Câu cảm thán
-                "? ",      # Câu hỏi
-                "。",      # Dấu câu tiếng Trung (nếu có)
-                "；",      # Dấu chấm phẩy tiếng Trung
-                "，",      # Dấu phẩy tiếng Trung
-                " ",       # Khoảng trắng
-                ""         # Ký tự
-            ]
-        
-        self.splitter = RecursiveCharacterTextSplitter(
-            chunk_size=chunk_size,
-            chunk_overlap=chunk_overlap,
-            separators=separators,
-            length_function=len,
-            is_separator_regex=False
-        )
+        if use_semantic:
+            # Semantic chunking dùng Google embeddings
+            self.splitter = SemanticChunker(
+                GoogleGenerativeAIEmbeddings(model=google_model, google_api_key=google_api_key or ''),
+                breakpoint_threshold_type="percentile",
+                breakpoint_threshold_amount=95,
+            )
+        else:
+            # Fallback: giữ tham số để tương thích nếu cần
+            from langchain.text_splitter import RecursiveCharacterTextSplitter
+            if separators is None:
+                separators = ["\n\n\n", "\n\n", "\n", ". ", "! ", "? ", "。", "；", "，", " ", ""]
+            self.splitter = RecursiveCharacterTextSplitter(
+                chunk_size=chunk_size,
+                chunk_overlap=chunk_overlap,
+                separators=separators,
+                length_function=len,
+                is_separator_regex=False
+            )
         
         self.chunk_size = chunk_size
         self.chunk_overlap = chunk_overlap
