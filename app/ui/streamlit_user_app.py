@@ -179,6 +179,7 @@ def apply_scientific_css():
             max-width: 1280px;
             position: relative;
             z-index: 2; /* above animated background */
+            padding-bottom: 18rem; /* chừa khoảng trống cho chat input */
         }
         @media (min-width: 992px) {
             .main .block-container { padding: 3rem 2rem; }
@@ -242,42 +243,86 @@ def apply_scientific_css():
             display: none;
         }
         
-        /* Scientific inputs */
+        /* Scientific inputs - Improved Contrast */
         .stTextInput>div>div>input {
             border-radius: 12px !important;
-            border: 2px solid rgba(255, 255, 255, 0.1) !important;
+            border: 2px solid rgba(255, 255, 255, 0.35) !important;
             padding: 1rem 1.5rem !important;
-            background: rgba(255, 255, 255, 0.05) !important;
-            color: white !important;
-            font-size: 1rem !important;
-            font-weight: 500 !important;
+            background: rgba(255, 255, 255, 0.85) !important;
+            color: #1e293b !important;
+            font-size: 1.05rem !important;
+            font-weight: 600 !important;
             transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
             backdrop-filter: blur(10px);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1) !important;
         }
         .stTextInput>div>div>input:hover {
-            border-color: rgba(255, 255, 255, 0.3) !important;
-            background: rgba(255, 255, 255, 0.08) !important;
+            border-color: rgba(37, 99, 235, 0.5) !important;
+            background: rgba(255, 255, 255, 0.95) !important;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
         }
         
         .stTextInput>div>div>input:focus {
             border-color: #2563eb !important;
-            background: rgba(37, 99, 235, 0.1) !important;
-            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.2) !important;
+            background: #ffffff !important;
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.25), 0 4px 16px rgba(0, 0, 0, 0.2) !important;
             outline: none !important;
         }
         
         .stTextInput>div>div>input::placeholder {
-            color: rgba(255, 255, 255, 0.5) !important;
+            color: rgba(30, 41, 59, 0.5) !important;
+            font-weight: 500 !important;
         }
         
-        /* Scientific labels */
+        /* Scientific labels - Enhanced */
         label p {
-            font-weight: 600 !important;
-            color: rgba(255, 255, 255, 0.9) !important;
+            font-weight: 700 !important;
+            color: #ffffff !important;
             margin-bottom: 0.8rem !important;
-            font-size: 0.95rem !important;
+            font-size: 1rem !important;
             text-transform: uppercase;
-            letter-spacing: 0.5px;
+            letter-spacing: 0.8px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3) !important;
+        }
+        
+        /* Selectbox - Improved Contrast */
+        .stSelectbox>div>div>div {
+            border-radius: 12px !important;
+            border: 2px solid rgba(255, 255, 255, 0.35) !important;
+            background: rgba(255, 255, 255, 0.85) !important;
+            color: #1e293b !important;
+            font-weight: 600 !important;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1) !important;
+        }
+        .stSelectbox>div>div>div:hover {
+            border-color: rgba(37, 99, 235, 0.5) !important;
+            background: rgba(255, 255, 255, 0.95) !important;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+        }
+        .stSelectbox>div>div>div>div {
+            color: #1e293b !important;
+            font-weight: 600 !important;
+        }
+        
+        /* Date Input - Improved Contrast */
+        .stDateInput>div>div>input {
+            border-radius: 12px !important;
+            border: 2px solid rgba(255, 255, 255, 0.35) !important;
+            background: rgba(255, 255, 255, 0.85) !important;
+            color: #1e293b !important;
+            font-weight: 600 !important;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1) !important;
+            padding: 1rem 1.5rem !important;
+        }
+        .stDateInput>div>div>input:hover {
+            border-color: rgba(37, 99, 235, 0.5) !important;
+            background: rgba(255, 255, 255, 0.95) !important;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+        }
+        .stDateInput>div>div>input:focus {
+            border-color: #2563eb !important;
+            background: #ffffff !important;
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.25), 0 4px 16px rgba(0, 0, 0, 0.2) !important;
         }
         
         /* Premium buttons (Blue) */
@@ -370,44 +415,121 @@ def apply_scientific_css():
         }
         
         .number-label {
-            color: rgba(255, 255, 255, 0.9);
-            font-size: 1rem;
-            font-weight: 600;
+            color: #ffffff !important;
+            font-size: 1.1rem;
+            font-weight: 700 !important;
             margin-top: 1rem;
             text-transform: uppercase;
-            letter-spacing: 0.5px;
+            letter-spacing: 0.8px;
+            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.5) !important;
         }
         
         .number-desc {
-            color: rgba(255, 255, 255, 0.6);
-            font-size: 0.85rem;
+            color: #ffffff !important;
+            font-size: 0.95rem;
+            font-weight: 500 !important;
             margin-top: 0.5rem;
-            line-height: 1.4;
+            line-height: 1.6;
+            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5) !important;
         }
         
-        /* Scientific chat */
+        /* Scientific chat - Enhanced Contrast */
         .stChatMessage {
             padding: 1.5rem !important;
             border-radius: 16px !important;
             margin: 1.5rem 0 !important;
             backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.2);
         }
         
         .stChatMessage[data-testid="user"] {
-            background: rgba(37, 99, 235, 0.15) !important;
+            background: rgba(37, 99, 235, 0.25) !important;
             margin-left: 20%;
-            border-color: rgba(37, 99, 235, 0.35);
-            color: white;
+            border-color: rgba(96, 165, 250, 0.5);
             z-index: 5 !important;
         }
         
+        .stChatMessage[data-testid="user"] p,
+        .stChatMessage[data-testid="user"] div {
+            color: #ffffff !important;
+            font-weight: 500 !important;
+        }
+        
         .stChatMessage[data-testid="assistant"] {
-            background: rgba(20, 184, 166, 0.15) !important;
+            background: rgba(255, 255, 255, 0.95) !important;
             margin-right: 20%;
-            border-color: rgba(20, 184, 166, 0.35);
-            color: white;
+            border-color: rgba(20, 184, 166, 0.5);
             z-index: 5 !important;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1) !important;
+        }
+
+        .stChatMessage:last-of-type {
+            margin-bottom: 5rem !important;
+        }
+        
+        .stChatMessage[data-testid="assistant"] p,
+        .stChatMessage[data-testid="assistant"] div,
+        .stChatMessage[data-testid="assistant"] span,
+        .stChatMessage[data-testid="assistant"] li {
+            color: #1e293b !important;
+            font-weight: 500 !important;
+        }
+        
+        .stChatMessage[data-testid="assistant"] h1,
+        .stChatMessage[data-testid="assistant"] h2,
+        .stChatMessage[data-testid="assistant"] h3,
+        .stChatMessage[data-testid="assistant"] h4,
+        .stChatMessage[data-testid="assistant"] strong {
+            color: #0f172a !important;
+            font-weight: 700 !important;
+        }
+
+        /* Sticky chat input */
+        div[data-testid="stChatInput"] {
+            position: sticky;
+            bottom: 1.5rem;
+            z-index: 50;
+            max-width: 860px;
+            margin: 0 auto;
+            background: linear-gradient(145deg, rgba(9,14,34,0.95), rgba(13,20,45,0.9));
+            border-radius: 38px;
+            padding: 1.2rem 1.75rem !important;
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            box-shadow: 0 35px 80px rgba(6, 12, 30, 0.6), inset 0 0 0 1px rgba(255,255,255,0.05);
+            backdrop-filter: blur(22px);
+        }
+
+        div[data-testid="stChatInput"] textarea {
+            background: rgba(248, 250, 252, 0.98);
+            color: #0f172a;
+            font-weight: 600;
+            border-radius: 26px;
+            border: 2px solid rgba(148,163,184,0.35);
+            padding: 1.1rem 1.35rem;
+            font-size: 1.05rem;
+            box-shadow: inset 0 4px 10px rgba(15,23,42,0.18);
+        }
+
+        div[data-testid="stChatInput"] button {
+            border-radius: 999px;
+            padding: 0.85rem 1.9rem;
+            background: linear-gradient(120deg, #34d399, #22d3ee, #3b82f6);
+            color: white;
+            border: none;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            text-transform: uppercase;
+            box-shadow: 0 20px 40px rgba(34,211,238,0.55);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        div[data-testid="stChatInput"] button span {
+            font-size: 0.95rem;
+        }
+
+        div[data-testid="stChatInput"] button:hover {
+            transform: translateY(-2px) scale(1.015);
+            box-shadow: 0 24px 48px rgba(59,130,246,0.6);
         }
         
         /* Scientific alerts */
@@ -443,11 +565,44 @@ def apply_scientific_css():
             color: #fecaca;
         }
         
-        /* Premium sidebar */
-        .css-1d391kg {
-            background: rgba(10, 18, 33, 0.95);
-            backdrop-filter: blur(20px);
-            border-right: 1px solid rgba(37, 99, 235, 0.25);
+        /* Premium sidebar - Enhanced */
+        section[data-testid="stSidebar"] {
+            background: linear-gradient(180deg, 
+                rgba(15, 23, 42, 0.95) 0%, 
+                rgba(30, 41, 59, 0.95) 100%) !important;
+            backdrop-filter: blur(20px) !important;
+            border-right: 2px solid rgba(96, 165, 250, 0.3) !important;
+            box-shadow: 4px 0 24px rgba(0, 0, 0, 0.3) !important;
+        }
+        
+        section[data-testid="stSidebar"] > div {
+            background: transparent !important;
+        }
+        
+        /* Sidebar buttons */
+        section[data-testid="stSidebar"] .stButton>button {
+            width: 100% !important;
+            background: linear-gradient(135deg, #1e40af, #1e3a8a) !important;
+            border: 2px solid rgba(96, 165, 250, 0.4) !important;
+            margin: 0.5rem 0 !important;
+        }
+        
+        section[data-testid="stSidebar"] .stButton>button:hover {
+            background: linear-gradient(135deg, #2563eb, #1e40af) !important;
+            border-color: rgba(96, 165, 250, 0.6) !important;
+            transform: translateX(4px);
+        }
+        
+        /* Sidebar text */
+        section[data-testid="stSidebar"] p,
+        section[data-testid="stSidebar"] label {
+            color: rgba(255, 255, 255, 0.95) !important;
+        }
+        
+        section[data-testid="stSidebar"] h1,
+        section[data-testid="stSidebar"] h2,
+        section[data-testid="stSidebar"] h3 {
+            color: #ffffff !important;
         }
         
         /* Scientific titles */
@@ -464,21 +619,42 @@ def apply_scientific_css():
         
         h2 {
             font-size: 1.8rem !important;
-            color: white !important;
+            color: #ffffff !important;
             text-align: center;
-            font-weight: 700;
+            font-weight: 700 !important;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5), 0 4px 16px rgba(0, 0, 0, 0.3) !important;
         }
         
         h3 {
             font-size: 1.4rem !important;
-            color: white !important;
-            font-weight: 600;
+            color: #ffffff !important;
+            font-weight: 700 !important;
+            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.4), 0 3px 12px rgba(0, 0, 0, 0.25) !important;
+        }
+        
+        h4 {
+            color: #ffffff !important;
+            font-weight: 600 !important;
+            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.4) !important;
         }
         
         p {
-            font-size: 1rem !important;
-            line-height: 1.6 !important;
-            color: rgba(255, 255, 255, 0.8) !important;
+            font-size: 1.05rem !important;
+            line-height: 1.7 !important;
+            color: #ffffff !important;
+            font-weight: 500 !important;
+            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5), 0 2px 8px rgba(0, 0, 0, 0.3) !important;
+        }
+        
+        strong, b {
+            color: #ffffff !important;
+            font-weight: 700 !important;
+            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6) !important;
+        }
+        
+        ul, ol, li {
+            color: #ffffff !important;
+            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5) !important;
         }
         
         /* Scientific progress bar */

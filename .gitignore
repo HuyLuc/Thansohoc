@@ -11,8 +11,6 @@ ENV/
 # Configs chứa API keys
 configs/api_keys.yaml
 configs/api_usage.json
-configs/*.yaml
-configs/*.json
 .env
 
 # Data

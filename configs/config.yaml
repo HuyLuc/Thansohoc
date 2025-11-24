@@ -11,6 +11,7 @@ numerology:
   - vi
   - en
 rag:
-  semantic_chunking: true
-  embedding_model: models/text-embedding-004
+  chunk_overlap: 200
+  chunk_size: 1000
+  embedding_model: sentence-transformers/paraphrase-multilingual-mpnet-base-v2
   top_k: 5
